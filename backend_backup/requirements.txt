@@ -1,0 +1,41 @@
+# backend/requirements.txt
+# ─────────────────────────────────────────────────────────
+# MeterFlow Backend Dependencies
+# Install with: pip install -r requirements.txt
+# ─────────────────────────────────────────────────────────
+
+# ── Core Framework ────────────────────────────────────────
+fastapi>=0.100.0                # The web framework
+uvicorn[standard]>=0.24.0       # ASGI server to run FastAPI
+
+# ── Database ──────────────────────────────────────────────
+sqlalchemy[asyncio]>=2.0.0      # ORM for PostgreSQL (async)
+asyncpg>=0.28.0                 # Async PostgreSQL driver
+motor>=3.3.0                    # Async MongoDB driver
+redis[asyncio]>=5.0.0           # Async Redis client
+
+# ── Settings & Config ─────────────────────────────────────
+pydantic>=2.0.0                 # Data validation
+pydantic-settings>=2.0.0        # Settings from .env
+python-dotenv>=1.0.0            # Load .env file
+
+# ── Authentication ────────────────────────────────────────
+python-jose[cryptography]>=3.3.0  # JWT encoding/decoding
+passlib[bcrypt]>=1.7.4            # Password hashing
+bcrypt>=4.0.0                     # bcrypt backend for passlib
+python-multipart>=0.0.5           # Form data support
+
+# ── Email ─────────────────────────────────────────────────
+email-validator>=2.0.0          # EmailStr validation for Pydantic
+
+# ── Async Tasks ───────────────────────────────────────────
+celery>=5.3.0                   # Background task queue
+kombu>=5.3.0                    # Celery message transport
+
+# ── HTTP Client (for webhooks) ────────────────────────────
+httpx>=0.25.0                   # Async HTTP client
+
+# ── Dev/Testing ───────────────────────────────────────────
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+pytest-httpx>=0.24.0
